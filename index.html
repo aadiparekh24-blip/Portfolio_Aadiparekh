@@ -22,8 +22,8 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script src="js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="js/main.js?v=3" defer></script>
 
   <!-- Tells search engines who this page is about -->
   <script type="application/ld+json">
@@ -50,9 +50,9 @@
     <a class="brand" href="#top">Aadi Parekh</a>
     <nav id="main-nav" aria-label="Main" popover>
       <ul>
-        <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#hyrox">HYROX</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -63,13 +63,8 @@
       <label for="theme-toggle">Night</label>
     </div>
     <script>
-      // Choose day or night before the page is painted: the saved choice, or the device setting.
-      (function () {
-        var saved = null;
-        try { saved = localStorage.getItem("night"); } catch (e) {}
-        document.getElementById("theme-toggle").checked =
-          saved === null ? matchMedia("(prefers-color-scheme: dark)").matches : saved === "1";
-      })();
+      // The page opens in daylight. Restore Night only if the visitor chose it before.
+      try { document.getElementById("theme-toggle").checked = localStorage.getItem("night") === "1"; } catch (e) {}
     </script>
     <button class="menu-button" type="button" popovertarget="main-nav">Menu</button>
   </header>
@@ -139,22 +134,9 @@
       <p class="hint">Nine objects, nine parts of my life so far. Pick one to see its story.</p>
     </section>
 
-    <!-- ========== About ========== -->
-    <section id="about" class="section photo-row" aria-labelledby="about-title">
-      <img class="portrait" src="assets/images/photos/half-marathon.webp"
-           srcset="assets/images/photos/half-marathon-small.webp 560w, assets/images/photos/half-marathon.webp 1050w"
-           sizes="(max-width: 47.99rem) 90vw, 36vw" width="1050" height="1312" loading="lazy"
-           alt="Aadi Parekh lying on the grass, smiling, with a Winter Delhi Half Marathon finisher’s medal.">
-      <div class="flow">
-        <h2 id="about-title">I like to be inside the thing I’m learning about.</h2>
-        <p>I began with brand work for a jewellery store while I was still in Class XII. Since then I’ve worked inside a lender, screened startups for a venture firm, and started a company of my own, alongside two degrees.</p>
-        <p>Right now I’m building Mainsurge and training for IRONMAN 5150 Chennai, an Olympic-distance triathlon.</p>
-      </div>
-    </section>
-
     <!-- ========== Projects and ventures ========== -->
     <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="two-column">
+      <div class="chapter">
         <div class="flow">
           <h2 id="projects-title">Mainsurge sets up AI for small businesses, one task at a time.</h2>
           <p>We set up AI for one task the staff do every day, train them on it, and stay until it works.</p>
@@ -195,13 +177,15 @@
     </section>
 
     <!-- ========== Experience ========== -->
-    <section id="experience" class="section two-column align-top" aria-labelledby="experience-title">
-      <div class="flow">
-        <h2 id="experience-title">100+ startups screened. Each one a clear invest or pass.</h2>
-        <p>At Venture Catalysts I learned to check a founder’s numbers instead of taking them on trust.</p>
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="chapter flip">
         <div class="object">
           <img class="day" src="assets/images/objects/spheres-day.webp" width="800" height="600" loading="lazy" alt="A hundred white spheres in a grid, one of them blue">
           <img class="night" src="assets/images/objects/spheres-night.webp" width="800" height="600" loading="lazy" alt="A hundred white spheres in a grid, one of them blue">
+        </div>
+        <div class="flow">
+          <h2 id="experience-title">100+ startups screened. Each one a clear invest or pass.</h2>
+          <p>As an Investment Intern at Venture Catalysts, I checked founders’ numbers instead of taking them on trust: gross against net revenue, margins, and how revenue was recognised.</p>
         </div>
       </div>
 
@@ -211,7 +195,7 @@
           <div>
             <h3>Venture Catalysts</h3>
             <p class="role">Investment Intern, Mumbai</p>
-            <p>Checked gross against net revenue, margins and how revenue was recognised. Wrote one-page briefs, and prepared feedback notes for the Investment Committee.</p>
+            <p>Wrote one-page briefs and prepared feedback notes for the Investment Committee.</p>
           </div>
         </li>
         <li>
@@ -239,6 +223,19 @@
           </div>
         </li>
       </ol>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section id="about" class="section chapter photo" aria-labelledby="about-title">
+      <img class="portrait" src="assets/images/photos/half-marathon.webp"
+           srcset="assets/images/photos/half-marathon-small.webp 560w, assets/images/photos/half-marathon.webp 1050w"
+           sizes="(max-width: 47.99rem) 90vw, 36vw" width="1050" height="1312" loading="lazy"
+           alt="Aadi Parekh lying on the grass, smiling, with a Winter Delhi Half Marathon finisher’s medal.">
+      <div class="flow">
+        <h2 id="about-title">I like to be inside the thing I’m learning about.</h2>
+        <p>I began with brand work for a jewellery store while I was still in Class XII. Since then I’ve worked inside a lender, screened startups for a venture firm, and started a company of my own, alongside two degrees.</p>
+        <p>Right now I’m building Mainsurge and training for IRONMAN 5150 Chennai, an Olympic-distance triathlon.</p>
+      </div>
     </section>
 
     <!-- ========== Education ========== -->
@@ -285,7 +282,7 @@
     </section>
 
     <!-- ========== Achievements ========== -->
-    <section id="achievements" class="section two-column" aria-labelledby="achievements-title">
+    <section id="achievements" class="section chapter" aria-labelledby="achievements-title">
       <div class="flow">
         <h2 id="achievements-title">Achievements</h2>
         <ul class="honours">
@@ -310,7 +307,7 @@
     </section>
 
     <!-- ========== HYROX ========== -->
-    <section id="hyrox" class="section photo-row" aria-labelledby="hyrox-title">
+    <section id="hyrox" class="section chapter photo" aria-labelledby="hyrox-title">
       <img class="portrait" src="assets/images/photos/hyrox-lunges.webp" width="799" height="999" loading="lazy"
            alt="Aadi in a deep lunge at HYROX Delhi, carrying a 20 kg sandbag across the shoulders.">
       <div class="flow">
@@ -324,7 +321,7 @@
     </section>
 
     <!-- ========== Personal interests ========== -->
-    <section id="interests" class="section two-column" aria-labelledby="interests-title">
+    <section id="interests" class="section chapter flip" aria-labelledby="interests-title">
       <div class="object">
         <img class="day" src="assets/images/objects/track-day.webp" width="800" height="600" loading="lazy" alt="A blue running track with white lanes">
         <img class="night" src="assets/images/objects/track-night.webp" width="800" height="600" loading="lazy" alt="A blue running track with white lanes">

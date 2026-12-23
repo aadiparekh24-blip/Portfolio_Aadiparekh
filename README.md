@@ -26,7 +26,7 @@ Section numbers refer to the headings in `css/style.css`.
 | Typography | 1, 2, 3 | One variable font, Instrument Sans. Sizes are custom properties, and `clamp()` scales headings with the screen |
 | Colour palette | 2 | Six named colours, such as `--ink` and `--blue`. Night mode only changes these values |
 | Element selectors | 3 | `body`, `h1, h2`, `p`, `a`, `img` |
-| Class selectors | 4, 7, 8 | `.section`, `.two-column`, `.card`, `.button` |
+| Class selectors | 4, 7, 8 | `.section`, `.chapter`, `.card`, `.button` |
 | ID selectors | 5, 6, 9 to 11 | `#site-header`, `#table`, `#pin-mainsurge`, `#contact` |
 | Display | Throughout | `grid`, `flex`, `block`, `inline-block`, `none` |
 | Positioning | 5, 6, 8 | `sticky` header, `relative` table, `absolute` dots and timeline markers, `fixed` phone menu |
@@ -34,8 +34,8 @@ Section numbers refer to the headings in `css/style.css`.
 | Sections and cards | 4, 7 | `.section` and `.card` |
 | Alignment, spacing, text | 3, 4 | `gap`, `--gutter`, `--section`, `line-height`, `letter-spacing` |
 | Flexbox | 5, 11 | `#site-header`, `#main-nav ul`, `.contact-links`, `#site-footer` |
-| Grid | 4, 7, 9, 12 | `.two-column`, `.card-grid`, `.schools li`, `.skill-columns` |
-| Responsive layout | 12 | Phone styles come first; `@media (min-width: 48rem)` adds columns and turns the menu into a row |
+| Grid | 4, 7, 9, 12 | `.chapter`, `.card-grid`, `.schools li`, `.skill-columns` |
+| Responsive layout | 12 | Phone styles come first; `@media (min-width: 48rem)` adds columns and turns the menu into a row; `62rem` lays the timeline out from left to right |
 | Clean code | All | Commented sections, custom properties, no frameworks |
 | GitHub Pages | Below | Published from the `main` branch |
 
@@ -47,7 +47,7 @@ Section numbers refer to the headings in `css/style.css`.
 
 ### What the JavaScript adds
 
-It turns the table, remembers the night switch, follows the device's dark setting, closes the phone menu after a tap, and highlights the current section. Turning works like a flip book: the pointer picks one of 25 pictures, or 17 on a phone.
+It turns the table, remembers the night switch, closes the phone menu after a tap, and highlights the current section. Turning works like a flip book: the pointer picks one of 25 pictures, or 17 on a phone.
 
 ## Updating the site
 
@@ -74,7 +74,7 @@ This repository is public, so check first that the PDF holds nothing you want to
 
 **An article.** Find "Insights (for future use)", move the section out of the comment, and add its link to the navigation.
 
-**Seeing your changes at once.** Browsers keep old copies for about ten minutes. After editing the CSS, raise the number in `css/style.css?v=2` near the top of `index.html`.
+**Seeing your changes at once.** Browsers keep old copies for about ten minutes. After editing the CSS, raise the number in `css/style.css?v=3` near the top of `index.html`.
 
 **Photos.** Save them as WebP, under about 300 KB, and always write an `alt` description.
 

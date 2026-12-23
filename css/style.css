@@ -50,14 +50,14 @@
 
   --text: 1.0625rem;
   --title-small: 1.25rem;
-  --title: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  --title: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
 
   --gutter: clamp(1.25rem, 4.4vw, 4.5rem);
-  --section: clamp(3rem, 5vw, 5rem);
+  --section: clamp(3rem, 6vw, 6.5rem);
 
   /* Lines the header, opening text and footer up with the sections, which are
-     never wider than 78rem. */
-  --edge: max(var(--gutter), calc(50% - 39rem + var(--gutter)));
+     never wider than 90rem. */
+  --edge: max(var(--gutter), calc(50% - 45rem + var(--gutter)));
   --header-height: 4rem;
 
   color-scheme: light;
@@ -172,7 +172,7 @@ a:hover {
    ========================================================================== */
 
 .section {
-  max-width: 78rem;
+  max-width: 90rem;
   margin-inline: auto;
   padding: var(--section) var(--gutter);
 }
@@ -182,18 +182,17 @@ section.section {
   scroll-margin-top: calc(var(--section) * -0.55);
 }
 
-/* One column on phones; two from 48rem (see section 12). */
-.two-column {
+/* A chapter is one idea: a picture on one side and a few words on the other.
+   On phones the picture comes first; section 12 puts them side by side. */
+.chapter {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.5rem;
   align-items: center;
 }
 
-/* A photo with text beside it. */
-.photo-row {
-  display: grid;
-  gap: 1.75rem;
-  align-items: center;
+.chapter > .object,
+.chapter > .portrait {
+  order: -1;
 }
 
 /* Even spacing between headings, paragraphs and lists. */
@@ -204,8 +203,8 @@ section.section {
 }
 
 .object img {
-  width: min(100%, 16rem);
-  max-height: 30svh;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
 
   /* Fade the edges so a long shadow never ends in a straight line. */
@@ -215,7 +214,7 @@ section.section {
 
 /* Photos are limited by the screen height too, so they always fit in view. */
 .portrait {
-  width: min(62vw, 22rem, 54svh);
+  width: min(62vw, 26rem, 56svh);
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 1rem;
@@ -387,13 +386,9 @@ section.section {
   pointer-events: none;
 }
 
-.intro h1,
-.intro p {
-  font-size: clamp(1.875rem, 1.3rem + 1.9vw, 3rem);
-}
-
 .intro p {
   max-width: 19em;
+  font-size: var(--title);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.028em;
@@ -670,10 +665,6 @@ section.section {
   margin-bottom: 0.4rem;
 }
 
-#achievements .object {
-  order: -1;
-}
-
 .honours {
   display: grid;
   gap: 2rem;
@@ -761,9 +752,27 @@ section.section {
     --header-height: 4.5rem;
   }
 
-  .two-column {
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 6vw, 5.5rem);
+  .chapter {
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .chapter.flip {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .chapter.photo {
+    grid-template-columns: auto 1fr;
+    gap: clamp(2rem, 7vw, 7rem);
+  }
+
+  .chapter > .object {
+    order: 0;
+  }
+
+  /* Pictures are large, but never taller than the window. */
+  .chapter .object img {
+    max-height: calc(100svh - 14rem);
   }
 
   /* The table is as wide as the screen allows without hiding the hint. */
@@ -806,19 +815,6 @@ section.section {
     visibility: visible;
   }
 
-  .photo-row {
-    grid-template-columns: auto 1fr;
-    gap: clamp(2rem, 6vw, 5.5rem);
-  }
-
-  .object img {
-    width: 100%;
-  }
-
-  .align-top {
-    align-items: start;
-  }
-
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -837,10 +833,6 @@ section.section {
     height: 7.5rem;
   }
 
-  .timeline {
-    margin-top: 0.4rem;
-  }
-
   .schools li {
     grid-template-columns: 4fr 6fr 3fr;
     gap: 2.5rem;
@@ -851,9 +843,34 @@ section.section {
     grid-template-columns: 1fr 1fr;
     gap: clamp(2rem, 6vw, 6.5rem);
   }
+}
 
-  #achievements .object {
-    order: 0;
+/* On wide screens the timeline runs from left to right. */
+@media (min-width: 62rem) {
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+    margin-top: 1rem;
+    padding: 2.25rem 0 0;
+  }
+
+  .timeline::before {
+    top: 0.3125rem;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .timeline > li {
+    padding-bottom: 0;
+  }
+
+  .timeline > li::before {
+    top: -2.25rem;
+    left: 0;
   }
 }
 
