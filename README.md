@@ -24,7 +24,7 @@ Section numbers refer to the headings in `css/style.css`.
 | Requirement | Where | How |
 |---|---|---|
 | Typography | 1, 2, 3 | One variable font, Instrument Sans. Sizes are custom properties, and `clamp()` scales headings with the screen |
-| Colour palette | 2 | Seven named colours, such as `--ink` and `--blue`. Night mode only changes these values |
+| Colour palette | 2 | Six named colours, such as `--ink` and `--blue`. Night mode only changes these values |
 | Element selectors | 3 | `body`, `h1, h2`, `p`, `a`, `img` |
 | Class selectors | 4, 7, 8 | `.section`, `.two-column`, `.card`, `.button` |
 | ID selectors | 5, 6, 9 to 11 | `#site-header`, `#table`, `#pin-mainsurge`, `#contact` |
@@ -53,9 +53,19 @@ It turns the table, remembers the night switch, follows the device's dark settin
 
 You can edit any file on GitHub: open it, press the pencil icon, then **Commit changes**. The live site updates shortly afterwards.
 
-**Résumé.** Create the folder `assets/documents/` and upload the PDF there as `Aadi-Parekh-Resume.pdf`. The first time, also find "updated résumé" in `index.html` and move the download button out of its comment. After that, just replace the PDF.
+**Résumé.** The site has no résumé download at the moment. To add one, create the folder `assets/documents/`, upload the PDF there as `Aadi-Parekh-Resume.pdf`, and paste this as the first item of `<ul class="contact-links">` in `index.html`:
 
-**Mainsurge link.** Once that website is live, find "Mainsurge website is live" in `index.html` and move the button out of its comment.
+```html
+<li><a class="button" href="assets/documents/Aadi-Parekh-Resume.pdf" download>Download résumé (PDF)</a></li>
+```
+
+This repository is public, so check first that the PDF holds nothing you want to keep private.
+
+**Mainsurge link.** Once that website is live, add this under the Mainsurge paragraphs in `index.html`, with the real address:
+
+```html
+<p><a class="button" href="https://WEBSITE-ADDRESS">Visit Mainsurge</a></p>
+```
 
 **A job.** In `index.html`, find `<ol class="timeline">`, copy one `<li>…</li>` block, paste it at the top and edit the text.
 

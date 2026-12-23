@@ -38,7 +38,7 @@
 
 :root {
   /* Day colours. --page matches the background of the 3D images exactly. */
-  --page: #f5f6f8;
+  --page: #f4f6f8;
   --surface: #ffffff;
   --ink: #14161b;
   --soft: #565d6b;
@@ -62,7 +62,7 @@
 /* Night colours apply whenever the "Night" switch is on. The switch is a
    checkbox, and :has() lets the whole page respond to it without a script. */
 :root:has(#theme-toggle:checked) {
-  --page: #101217;
+  --page: #101216;
   --surface: #1b1e26;
   --ink: #eef0f4;
   --soft: #a5adbb;
@@ -404,6 +404,11 @@ a:hover {
   opacity: 1;
 }
 
+/* Hide the still picture so it cannot show through the faded edges. */
+#table.turning img {
+  opacity: 0;
+}
+
 .pins button {
   position: absolute;
   left: var(--x);
@@ -461,10 +466,25 @@ a:hover {
   font-weight: 600;
 }
 
+/* A story shows for the dot under the pointer or, if there is none, for the
+   dot that has keyboard focus. Only one can be open at a time. */
 .pins button:hover + .story,
-.pins button:focus + .story {
+.pins:not(:has(button:hover)) button:focus + .story {
   opacity: 1;
   visibility: visible;
+}
+
+/* Touchscreens can leave an old hover behind, so there the tapped dot wins. */
+@media (hover: none) {
+  .pins:has(button:focus) .story {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .pins:has(button:focus) button:focus + .story {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 /* Dot positions on the phone picture. */
@@ -477,6 +497,11 @@ a:hover {
 #pin-triathlon { --x: 60.5%; --y: 60.1%; }
 #pin-mainsurge { --x: 48.9%; --y: 39.6%; }
 #pin-venture   { --x: 77.3%; --y: 72.4%; }
+
+/* The story covers the hint on phones, so the hint steps aside. */
+#table:has(button:hover, button:focus) + .hint {
+  visibility: hidden;
+}
 
 .hint {
   max-width: none;
@@ -623,13 +648,6 @@ a:hover {
 /* 10. Interests
    ========================================================================== */
 
-.wide-photo img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 60%;
-}
-
 .large {
   font-size: var(--title);
   font-weight: 500;
@@ -750,6 +768,10 @@ a:hover {
     transform: translate(-50%, calc(-100% - 1.4rem));
   }
 
+  #table:has(button:hover, button:focus) + .hint {
+    visibility: visible;
+  }
+
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -785,11 +807,6 @@ a:hover {
 
   #achievements .object {
     order: 0;
-  }
-
-  .wide-photo img {
-    aspect-ratio: auto;
-    max-height: 100svh;
   }
 
   #interests .two-column {

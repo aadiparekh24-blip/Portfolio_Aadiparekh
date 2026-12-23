@@ -148,8 +148,18 @@ function startTable() {
   let startX = 0;
   let startGoal = 0;
 
+  /* Hold still while a story is being read, so the dot stays under the finger. */
+  const holdStill = (event) => {
+    if (event.target.closest("button")) goal = position;
+  };
+  table.addEventListener("pointerover", holdStill);
+  table.addEventListener("focusin", holdStill);
+
   table.addEventListener("pointerdown", (event) => {
-    if (event.target.closest("button")) return;
+    if (event.target.closest("button")) {
+      event.target.closest("button").focus(); /* Safari does not focus a tapped button */
+      return;
+    }
     held = true;
     startX = event.clientX;
     startGoal = goal;
@@ -163,7 +173,9 @@ function startTable() {
     }
   });
   ["pointerup", "pointercancel"].forEach((name) => table.addEventListener(name, () => { held = false; }));
-  table.addEventListener("pointerleave", () => { if (!held) turnTo(0); });
+  table.addEventListener("pointerleave", (event) => {
+    if (!held && event.pointerType === "mouse") turnTo(0);
+  });
 
   const restart = () => {
     position = goal = 0;
