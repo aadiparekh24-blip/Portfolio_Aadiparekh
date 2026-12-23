@@ -34,8 +34,8 @@ Section numbers refer to the headings in `css/style.css`.
 | Sections and cards | 4, 7 | `.section` and `.card` |
 | Alignment, spacing, text | 3, 4 | `gap`, `--gutter`, `--section`, `line-height`, `letter-spacing` |
 | Flexbox | 5, 11 | `#site-header`, `#main-nav ul`, `.contact-links`, `#site-footer` |
-| Grid | 4, 7, 9, 12 | `.two-column`, `.card-grid`, `.schools li`, `.skill-columns` |
-| Responsive layout | 12 | Phone styles come first; `@media (min-width: 48rem)` adds columns, and `62rem` turns the menu into a row |
+| Grid | 4, 7, 9, 12 | `.two-column`, `.card-grid`, `.school-layout`, `.skill-columns` |
+| Responsive layout | 12 | Phone styles come first; `@media (min-width: 48rem)` adds columns, and `66rem` turns the menu into a row |
 | Clean code | All | Commented sections, custom properties, no frameworks |
 | GitHub Pages | Below | Published from the `main` branch |
 
