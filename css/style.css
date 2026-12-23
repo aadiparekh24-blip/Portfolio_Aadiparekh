@@ -8,7 +8,7 @@
     4. Reusable classes
     5. Navigation bar
     6. Hero: the table and its stories
-    7. Projects: screenshot and cards
+    7. Projects: cards
     8. Experience: timeline
     9. Education, skills and achievements
    10. HYROX and interests
@@ -177,6 +177,11 @@ a:hover {
   padding: var(--section) var(--gutter);
 }
 
+/* Menu links land a little inside the section, so more of it is in view. */
+section.section {
+  scroll-margin-top: calc(var(--section) * -0.55);
+}
+
 /* One column on phones; two from 48rem (see section 12). */
 .two-column {
   display: grid;
@@ -200,7 +205,7 @@ a:hover {
 
 .object img {
   width: min(100%, 16rem);
-  max-height: 48svh;
+  max-height: 30svh;
   object-fit: contain;
 
   /* Fade the edges so a long shadow never ends in a straight line. */
@@ -529,16 +534,11 @@ a:hover {
 }
 
 
-/* 7. Projects: screenshot and cards
+/* 7. Projects: cards
    ========================================================================== */
 
-.screenshot {
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-}
-
 .card-heading {
-  margin-top: 3.5rem;
+  margin-top: 2.25rem;
 }
 
 .card-grid {
@@ -609,7 +609,7 @@ a:hover {
 
 .timeline > li {
   position: relative;
-  padding-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
 }
 
 .timeline > li:last-child {
@@ -834,7 +834,7 @@ a:hover {
   }
 
   .card .object img {
-    height: 9rem;
+    height: 7.5rem;
   }
 
   .timeline {

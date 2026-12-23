@@ -14,7 +14,7 @@ The opening screen is a table of nine 3D objects. Each one stands for something 
 | `js/main.js` | Optional extras. The site works without it |
 | `assets/images/table/` | The table, day and night, from a range of angles |
 | `assets/images/objects/` | Single objects, day and night |
-| `assets/images/photos/`, `projects/` | Photographs and the Mainsurge screenshot |
+| `assets/images/photos/` | Photographs |
 | `assets/fonts/` | Instrument Sans, with its open licence |
 
 ## Where each CSS requirement is met
@@ -70,9 +70,11 @@ This repository is public, so check first that the PDF holds nothing you want to
 **A job.** In `index.html`, find `<ol class="timeline">`, copy one `<li>…</li>` block, paste it at the top and edit the text.
 
 **A project.** Find `<div class="card-grid">`, copy an `<article class="card">` and edit it. For a photo, replace the whole `<div class="object">` with
-`<img src="assets/images/projects/NAME.webp" width="960" height="720" loading="lazy" alt="What the picture shows">`.
+`<img src="assets/images/photos/NAME.webp" width="960" height="720" loading="lazy" alt="What the picture shows">`.
 
 **An article.** Find "Insights (for future use)", move the section out of the comment, and add its link to the navigation.
+
+**Seeing your changes at once.** Browsers keep old copies for about ten minutes. After editing the CSS, raise the number in `css/style.css?v=2` near the top of `index.html`.
 
 **Photos.** Save them as WebP, under about 300 KB, and always write an `alt` description.
 
